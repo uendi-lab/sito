@@ -19,7 +19,7 @@ export default ({ env }: any) => ({
   // ── Email: Brevo via API HTTPS (gratuito, funziona su Render) ───────────────
   email: {
     config: {
-      provider: require('../../src/extensions/email/strapi-provider-email-brevo'),
+      provider: require(require('path').join(process.cwd(), 'src/extensions/email/strapi-provider-email-brevo')),
       providerOptions: {
         apiKey: env('BREVO_API_KEY'),
         defaultFrom: env('EMAIL_FROM', 'sito.pietro.albini@gmail.com'),
