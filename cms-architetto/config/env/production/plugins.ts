@@ -16,22 +16,16 @@ export default ({ env }: any) => ({
     },
   },
 
-  // ── Email: Nodemailer con iCloud ────────────────────────────────────────────
+  // ── Email: Resend (via API HTTPS, funziona su Render) ───────────────────────
   email: {
     config: {
-      provider: 'nodemailer',
+      provider: '@3xweb/strapi-provider-email-resend',
       providerOptions: {
-        host: 'smtp.mail.me.com',
-        port: 587,
-        secure: false, // STARTTLS
-        auth: {
-          user: env('SMTP_USER'), // es. tuonome@icloud.com
-          pass: env('SMTP_PASS'), // App-specific password di iCloud
-        },
+        apiKey: env('RESEND_API_KEY'),
       },
       settings: {
-        defaultFrom: env('SMTP_USER'),
-        defaultReplyTo: env('SMTP_USER'),
+        defaultFrom: env('EMAIL_FROM', 'noreply@pietroalbini.it'),
+        defaultReplyTo: env('EMAIL_REPLY_TO', 'pietroalbini@icloud.com'),
       },
     },
   },
