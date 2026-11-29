@@ -1,0 +1,6 @@
+{
+  "name": "strapi-provider-email-brevo",
+  "version": "1.0.0",
+  "description": "Custom Strapi email provider for Brevo API",
+  "main": "index.js"
+}
