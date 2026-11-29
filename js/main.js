@@ -11,8 +11,13 @@ const STRAPI_URL = 'https://strapi-pietro-albini.onrender.com';
 // helper function used by onclick attributes in HTML
 function toggleMenu() {
   const nav = document.querySelector('nav');
+  const hamburger = document.querySelector('.hamburger');
   if (!nav) return;
-  nav.classList.toggle('open');
+  const isOpen = nav.classList.toggle('open');
+  if (hamburger) {
+    hamburger.classList.toggle('open', isOpen);
+  }
+  document.body.classList.toggle('menu-open', isOpen);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -148,16 +153,22 @@ if (contactForm) {
   if (hamburger && nav && closeBtn) {
     hamburger.addEventListener('click', () => {
       nav.classList.add('open');
+      hamburger.classList.add('open');
+      document.body.classList.add('menu-open');
     });
 
     closeBtn.addEventListener('click', () => {
       nav.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.classList.remove('menu-open');
     });
 
     // Chiudi il menu cliccando su un link
     nav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         nav.classList.remove('open');
+        hamburger.classList.remove('open');
+        document.body.classList.remove('menu-open');
       });
     });
   } 

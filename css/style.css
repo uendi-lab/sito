@@ -1061,11 +1061,99 @@ table {
    RESPONSIVE
 ================================ */
 @media (max-width: 768px) {
+  /* Header compatto ed elegante su mobile */
+  header,
+  body.homepage header,
+  .homepage-header {
+    padding: 0.75rem 1.25rem !important;
+    position: relative !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    background-color: #f0f0f0 !important;
+  }
+
   .logo {
-    height: 150px !important;
-    width: 150px !important;
-    max-width: 150px !important;
-    object-fit: contain;
+    height: 65px !important;
+    width: 65px !important;
+    max-width: 65px !important;
+    max-height: 65px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  /* Hamburger centrato verticalmente con il logo */
+  .hamburger {
+    display: flex !important;
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    margin-left: auto !important;
+    align-self: center !important;
+    z-index: 1100;
+  }
+
+  /* Quando il menu è aperto, nascondi le tre lineette per evitare la sovrapposizione con la X */
+  .hamburger.open,
+  body.menu-open .hamburger {
+    display: none !important;
+  }
+
+  /* Drawer di navigazione mobile */
+  nav {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    width: 280px;
+    height: 100vh;
+    background-color: #ffffff !important;
+    flex-direction: column;
+    align-items: center !important;
+    padding: 4rem 1.5rem 2rem;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.18);
+    transition: right 0.3s ease;
+    gap: 1.2rem;
+    z-index: 1200 !important;
+    box-sizing: border-box;
+  }
+
+  nav.open {
+    right: 0;
+  }
+
+  /* Voci del menu centrate (inclusa "Richiedi una consulenza") */
+  nav a,
+  .homepage-header nav a,
+  body.homepage header nav a {
+    color: #000000 !important;
+    padding: 0.85rem 0.5rem !important;
+    font-size: 1.15rem !important;
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+    box-sizing: border-box !important;
+    line-height: 1.4 !important;
+  }
+
+  nav a:hover,
+  .homepage-header nav a:hover,
+  body.homepage header nav a:hover {
+    color: #555555 !important;
+  }
+
+  .close-btn {
+    display: block;
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #000000;
+    line-height: 1;
+    z-index: 1250;
   }
 
   /* header più compatto su mobile */
@@ -1097,46 +1185,6 @@ table {
 
   .projects .project-text {
     padding: 0.5rem 0;
-  }
-
-  .hamburger {
-    display: flex;
-  }
-
-  nav {
-    position: fixed;
-    top: 0;
-    right: -250px;
-    width: 250px;
-    height: 100vh;
-    background-color: white;
-    flex-direction: column;
-    padding: 3rem 1.5rem;
-    box-shadow: -2px 0 5px rgba(0,0,0,0.2);
-    transition: right 0.3s ease;
-    gap: 1.5rem;
-  }
-
-  nav.open {
-    right: 0;
-  }
-
-  nav a {
-    color: black !important;
-    padding: 0.75rem 0;
-    font-size: 1.2rem;
-    display: block;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .close-btn {
-    display: block;
-    position: absolute;
-    top: 1rem;
-    right: 1.5rem;
-    font-size: 2rem;
-    cursor: pointer;
-    color: black;
   }
 
   .timeline-container {

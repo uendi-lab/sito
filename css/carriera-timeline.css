@@ -224,16 +224,30 @@ div.timeline-image {
 
   #timeline-wrapper {
     flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
     gap: 70px;
     margin: 10px auto 60px;
+    box-sizing: border-box !important;
+  }
+
+  .timeline-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .timeline-section-title {
-    text-align: center;
+    display: flex !important;
+    text-align: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
     font-size: 1.6rem;
-    padding: 0;
-    margin: 0 0 35px 0;
-    height: auto;
+    padding: 0 !important;
+    margin: 0 auto 35px auto !important;
+    height: auto !important;
+    box-sizing: border-box !important;
   }
 
   /* La linea verticale si sposta a sinistra */
@@ -330,14 +344,26 @@ div.timeline-image {
   }
 
   #timeline-wrapper {
+    align-items: stretch !important;
+    width: 100% !important;
     gap: 55px;
   }
 
+  .timeline-section {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
   .timeline-section-title {
-    text-align: center;
+    display: flex !important;
+    text-align: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
     font-size: 1.4rem;
-    padding: 0;
-    margin-bottom: 25px;
+    padding: 0 !important;
+    margin: 0 auto 25px auto !important;
+    height: auto !important;
   }
 
   .timeline-column::before {
