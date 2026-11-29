@@ -1,0 +1,28 @@
+name: Brevo Keepalive
+
+# Gira ogni 85 giorni per mantenere attivo l'account Brevo
+on:
+  schedule:
+    - cron: '0 9 1 */3 *'   # ogni 3 mesi circa, il 1° del mese alle 9:00 UTC
+  workflow_dispatch:         # puoi anche avviarlo manualmente da GitHub
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Invia email keepalive via Brevo API
+        run: |
+          curl --fail --silent --show-error \
+            --request POST \
+            --url https://api.brevo.com/v3/smtp/email \
+            --header 'api-key: ${{ secrets.BREVO_API_KEY }}' \
+            --header 'Content-Type: application/json' \
+            --data '{
+              "sender": { "name": "Sito Pietro Albini", "email": "sito.pietro.albini@gmail.com" },
+              "to": [{ "email": "sito.pietro.albini@gmail.com" }],
+              "subject": "Brevo keepalive - sito Pietro Albini",
+              "textContent": "Email automatica per mantenere attivo l account Brevo. Non rispondere."
+            }'
+
+      - name: Conferma
+        run: echo "Keepalive Brevo inviato correttamente."
