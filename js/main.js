@@ -46,7 +46,14 @@ if (contactForm) {
     e.preventDefault();
 
     const formMessage = document.getElementById('formMessage');
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const inputs = contactForm.querySelectorAll('input, textarea, button');
+
+    // --- Stato: invio in corso ---
     formMessage.textContent = '';
+    formMessage.className = '';
+    inputs.forEach(el => el.disabled = true);
+    submitBtn.innerHTML = '<span class="btn-spinner"></span> Invio in corso…';
 
     const payload = {
       nome: document.getElementById('nome').value,
@@ -69,18 +76,24 @@ if (contactForm) {
       const result = await response.json();
 
       if (response.ok) {
-        formMessage.style.color = 'green';
-        formMessage.textContent = 'Messaggio inviato con successo!';
+        // --- Stato: successo ---
+        formMessage.className = 'form-message form-message--success';
+        formMessage.textContent = '✓ Messaggio inviato! Ti risponderemo al più presto.';
         contactForm.reset();
       } else {
-        formMessage.style.color = 'red';
-        formMessage.textContent =
-          result.error?.message || 'Errore durante invio';
+        // --- Stato: errore server ---
+        formMessage.className = 'form-message form-message--error';
+        formMessage.textContent = result.error?.message || 'Si è verificato un errore. Riprova più tardi.';
       }
     } catch (error) {
-      formMessage.style.color = 'red';
-      formMessage.textContent = 'Errore di rete';
+      // --- Stato: errore di rete ---
+      formMessage.className = 'form-message form-message--error';
+      formMessage.textContent = 'Errore di connessione. Controlla la rete e riprova.';
       console.error(error);
+    } finally {
+      // --- Ripristina bottone sempre ---
+      inputs.forEach(el => el.disabled = false);
+      submitBtn.textContent = 'Invia';
     }
   });
 }
