@@ -19,11 +19,14 @@ export default [
   {
     name: 'strapi::cors',
     config: {
-      // Aggiorna questi valori con il tuo dominio reale prima del deploy
+      // Domini autorizzati a comunicare con Strapi
       origin: [
-        'https://IL-TUO-DOMINIO.com',
-        'https://www.IL-TUO-DOMINIO.com',
-        'https://sito-pietro-albini.pages.dev', // URL temporaneo Cloudflare Pages
+        'https://pietroalbini.it',
+        'https://www.pietroalbini.it',
+        'https://sito-pietro-albini.pages.dev',
+        'http://localhost:3000',
+        'http://localhost:8080',
+        'http://127.0.0.1:5500',
       ],
     },
   },

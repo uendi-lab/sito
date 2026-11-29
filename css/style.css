@@ -406,28 +406,38 @@ body.homepage .hero-actions {
   }
 }
 
-/* make header background lighter now that slideshow is not full-screen */
-body.homepage header {
-  background-color: #fff;
-  color: #000;
-  position: relative;
-  z-index: 20; /* sit on top of hero content */
-}
-body.homepage header.scrolled {
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-body.homepage header a,
-body.homepage header .nav a,
-body.homepage header .logo {
-  color: #000000 !important;
+/* ===================================================
+   HEADER & NAVBAR (Unificata per tutte le pagine: Grigio chiaro)
+=================================================== */
+header,
+body.homepage header,
+.homepage-header {
+  width: 100%;
+  background-color: #f0f0f0 !important;
+  color: #000000;
+  position: relative !important;
+  top: auto;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* override the homepage dark link rules earlier */
-.homepage-header nav a {
-  color: #000000 !important;
+header.scrolled,
+body.homepage header.scrolled {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  background-color: #f0f0f0 !important;
 }
-.homepage-header nav a:hover {
-  color: #000000;
+
+header a,
+.homepage-header a {
+  color: #000000 !important;
 }
 
 /* ===============================
@@ -482,57 +492,34 @@ img {
 /* Homepage: make header match the darker hero/slideshow tone so the page feels uniform.
   We target only the homepage by using the `body.homepage` class. Links and logo
   inside the header are forced to a light color for contrast. */
-body.homepage header {
-  background-color: #fff;
-  color: #000000;
-}
-
-body.homepage header.scrolled {
-  /* slightly stronger when scrolled */
-  background-color: rgba(0,0,0,0.42);
-  box-shadow: 0 6px 22px rgba(0,0,0,0.18);
-}
-
-/* Ensure header links on homepage are visible against the dark tone */
-/*body.homepage header a,
-body.homepage header .nav a,
-body.homepage header .logo {
-  color: #fff !important;
-}*/
-
-/* If the header contains an img logo that is dark, allow using a light variant by
-   adding `.logo img.logo--light` in markup; fallback: reduce opacity to blend. */
-body.homepage header .logo img {
-  opacity: 0.95;
-}
-
 .logo {
-  height: 80px;
-  width: 80px;
+  height: 150px !important;
+  width: 150px !important;
+  object-fit: contain;
+  display: block;
 }
 
 nav {
   display: flex;
-  gap: 2rem;
+  gap: 2.2rem;
+  align-items: center;
   flex-wrap: wrap;
 }
 
-nav a {
+nav a,
+.homepage-header nav a,
+body.homepage header nav a {
   text-decoration: none;
-  color: #000 !important;
+  color: #000000 !important;
+  font-size: 1.12rem !important; /* Aumentato di 1 carattere (da 16px a ~18px) */
   font-weight: 500;
-  transition: color 0.3s ease;
-}
-nav a:hover {
-  color: #000;
+  transition: color 0.25s ease;
 }
 
-/* Navbar bianca solo in homepage */
-.homepage-header nav a {
-  color: #000000 !important;
-}
-.homepage-header nav a:hover {
-  color: #000000;
+nav a:hover,
+.homepage-header nav a:hover,
+body.homepage header nav a:hover {
+  color: #555555 !important;
 }
 
 /* ===============================
@@ -917,27 +904,7 @@ section:not(.hero) {
 /* ===============================
    FOOTER
 ================================ */
-header {
-  width: 100%;
-  background-color: transparent;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  position: sticky; /* mantiene l'header in-flow ma resta visibile in cima */
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  overflow-x: hidden;
-}
 
-/* quando la pagina è scrollata aggiungiamo un'ombra per separare visivamente */
-header.scrolled {
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-  background-color: rgba(255,255,255,0.98);
-  backdrop-filter: blur(3px);
-}
 
 /* ===============================
    TIMELINES CARRIERA
@@ -1095,8 +1062,10 @@ table {
 ================================ */
 @media (max-width: 768px) {
   .logo {
-    height: 60px;
-    width: 60px;
+    height: 150px !important;
+    width: 150px !important;
+    max-width: 150px !important;
+    object-fit: contain;
   }
 
   /* header più compatto su mobile */

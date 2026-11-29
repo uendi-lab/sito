@@ -7,7 +7,7 @@ export default {
 
     try {
       await strapi.plugins['email'].services.email.send({
-        to: 'uendi01@icloud.com',
+        to: 'studioalbini@icloud.com',
         subject: `Nuovo messaggio da ${result.nome}`,
         text: `
 Nome: ${result.nome}
