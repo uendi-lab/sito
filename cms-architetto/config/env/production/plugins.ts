@@ -16,16 +16,18 @@ export default ({ env }: any) => ({
     },
   },
 
-  // ── Email: Resend (via API HTTPS, funziona su Render) ───────────────────────
+  // ── Email: Brevo via API HTTPS (gratuito, funziona su Render) ───────────────
   email: {
     config: {
-      provider: '@3xweb/strapi-provider-email-resend',
+      provider: require('../../src/extensions/email/strapi-provider-email-brevo'),
       providerOptions: {
-        apiKey: env('RESEND_API_KEY'),
+        apiKey: env('BREVO_API_KEY'),
+        defaultFrom: env('EMAIL_FROM', 'sito.pietro.albini@gmail.com'),
+        defaultFromName: 'Sito Pietro Albini',
       },
       settings: {
-        defaultFrom: env('EMAIL_FROM', 'noreply@pietroalbini.it'),
-        defaultReplyTo: env('EMAIL_REPLY_TO', 'pietroalbini@icloud.com'),
+        defaultFrom: env('EMAIL_FROM', 'sito.pietro.albini@gmail.com'),
+        defaultReplyTo: env('EMAIL_FROM', 'sito.pietro.albini@gmail.com'),
       },
     },
   },
